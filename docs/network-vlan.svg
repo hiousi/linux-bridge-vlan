@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="network-vlan-title network-vlan-desc" id="network-vlan-root">
+  <title id="network-vlan-title">Virtualized network architecture and VLAN segmentation</title>
+  <desc id="network-vlan-desc">Layered functional diagram: a physical switch reachable through an 802.1Q multi-VLAN trunk on eth0, a Linux bridge br0 performing per-port VLAN filtering in the kernel and switching VLANs 10, 20, 40, 90, 110 and 120 to the vnet interfaces of KVM guests, and br0.90 which gives the host an IP presence (10.70.90.5/24) on the management VLAN 90. The router/firewall VM holds one access port per VLAN and is the only LAN-to-WAN policy point; the host does no inter-VLAN routing.</desc>
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');
+      #network-vlan-root { --color-paper:  #f5f5f5;
+      --color-ink:    #2d3142;
+      --color-muted:  #4f5d75;
+      --color-accent: #bf4520;
+      --font-sans:  'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-mono:  'Geist Mono', ui-monospace, monospace; }
+      #network-vlan-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #network-vlan-root text { dominant-baseline: auto; }
+      @media print { #network-vlan-root { background: var(--color-paper); } }</style>
+  </defs>
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+<g data-role="header">
+<text x="84" y="58" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.18em">NETWORK · VIRTUALIZATION &amp; SEGMENTATION</text>
+<text x="82" y="100" fill="#2d3142" font-size="38" font-family="'Instrument Serif', serif">Virtualized network architecture and VLAN segmentation</text>
+<text x="84" y="128" fill="#5a6580" font-size="16.5" font-family="'Instrument Serif', serif" font-style="italic">Physical infrastructure shared, network domains segmented logically.</text>
+</g>
+<g data-role="scene">
+<g data-zone="A">
+<rect x="100" y="158" width="620" height="150" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.0" stroke-opacity="0.16"/>
+<text x="116" y="180" fill="#4f5d75" font-size="7.6" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">A · EXTERNAL PHYSICAL NETWORK</text>
+<text x="704" y="180" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.04em">outside the server's scope</text>
+</g>
+<g data-zone="B">
+<rect x="100" y="318" width="1260" height="372" rx="8" fill="#f1efeb" stroke="#2d3142" stroke-width="1.0" stroke-opacity="0.3"/>
+<text x="116" y="340" fill="#4f5d75" font-size="7.6" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">B · LINUX HOST SERVER</text>
+<text x="1344" y="340" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.04em">a single physical interface · declarative configuration</text>
+</g>
+<g data-zone="C">
+<rect x="120" y="344" width="860" height="196" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.0" stroke-opacity="0.16"/>
+<text x="136" y="366" fill="#4f5d75" font-size="7.6" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">C · LINUX KERNEL — L2 SWITCHING</text>
+</g>
+<g data-zone="D">
+<rect x="120" y="556" width="860" height="116" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.0" stroke-opacity="0.16"/>
+<text x="136" y="578" fill="#4f5d75" font-size="7.6" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">D · VIRTUALIZATION — KVM / LIBVIRT</text>
+</g>
+<g data-zone="E">
+<rect x="1000" y="344" width="340" height="196" rx="8" fill="#fbf6f1" stroke="#bf4520" stroke-width="1.0" stroke-opacity="0.35"/>
+<text x="1016" y="366" fill="#bf4520" font-size="7.6" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">E · MANAGEMENT NETWORK — L3</text>
+</g>
+<g data-role="links">
+<line x1="331" y1="270" x2="331" y2="392" stroke="#4a637f" stroke-width="2.0"/>
+<line x1="337" y1="270" x2="337" y2="392" stroke="#5f7350" stroke-width="2.0"/>
+<line x1="343" y1="270" x2="343" y2="392" stroke="#2f6d6a" stroke-width="2.0"/>
+<line x1="349" y1="270" x2="349" y2="392" stroke="#8a6636" stroke-width="2.0"/>
+<line x1="355" y1="270" x2="355" y2="392" stroke="#7a5a72" stroke-width="2.0"/>
+<line x1="361" y1="270" x2="361" y2="392" stroke="#a8553c" stroke-width="2.0"/>
+<line x1="392" y1="401" x2="430" y2="401" stroke="#4a637f" stroke-width="2.0"/>
+<line x1="392" y1="407" x2="430" y2="407" stroke="#5f7350" stroke-width="2.0"/>
+<line x1="392" y1="413" x2="430" y2="413" stroke="#2f6d6a" stroke-width="2.0"/>
+<line x1="392" y1="419" x2="430" y2="419" stroke="#8a6636" stroke-width="2.0"/>
+<line x1="392" y1="425" x2="430" y2="425" stroke="#7a5a72" stroke-width="2.0"/>
+<line x1="392" y1="431" x2="430" y2="431" stroke="#a8553c" stroke-width="2.0"/>
+<line x1="960" y1="432" x2="1030" y2="432" stroke="#8a6636" stroke-width="2.0"/>
+<line x1="480" y1="472" x2="480" y2="518" stroke="#4a637f" stroke-width="2.0"/>
+<line x1="480" y1="538" x2="480" y2="580" stroke="#4a637f" stroke-width="2.0"/>
+<line x1="570" y1="472" x2="570" y2="518" stroke="#5f7350" stroke-width="2.0"/>
+<line x1="570" y1="538" x2="570" y2="580" stroke="#5f7350" stroke-width="2.0"/>
+<line x1="660" y1="472" x2="660" y2="518" stroke="#2f6d6a" stroke-width="2.0"/>
+<line x1="660" y1="538" x2="660" y2="580" stroke="#2f6d6a" stroke-width="2.0"/>
+<line x1="750" y1="472" x2="750" y2="518" stroke="#8a6636" stroke-width="2.0"/>
+<line x1="750" y1="538" x2="750" y2="580" stroke="#8a6636" stroke-width="2.0"/>
+<line x1="840" y1="472" x2="840" y2="518" stroke="#7a5a72" stroke-width="2.0"/>
+<line x1="840" y1="538" x2="840" y2="580" stroke="#7a5a72" stroke-width="2.0"/>
+<line x1="930" y1="472" x2="930" y2="518" stroke="#a8553c" stroke-width="2.0"/>
+<line x1="930" y1="538" x2="930" y2="580" stroke="#a8553c" stroke-width="2.0"/>
+<line x1="132" y1="548" x2="968" y2="548" stroke="#2d3142" stroke-width="1" stroke-dasharray="7,5" stroke-opacity="0.35"/>
+</g>
+<rect x="1000.5" y="344.5" width="3" height="195" rx="0" fill="#bf4520" stroke="none" stroke-width="1.0"/>
+<rect x="140" y="196" width="300" height="74" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<rect x="310" y="252" width="8" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.22"/>
+<rect x="324" y="252" width="8" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.22"/>
+<rect x="338" y="252" width="8" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.22"/>
+<rect x="352" y="252" width="8" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.22"/>
+<rect x="300" y="392" width="92" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+<rect x="430" y="380" width="530" height="92" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.4" fill-opacity="0.06"/>
+<rect x="470" y="462" width="20" height="10" rx="1" fill="#4a637f" stroke="none" stroke-width="0"/>
+<rect x="560" y="462" width="20" height="10" rx="1" fill="#5f7350" stroke="none" stroke-width="0"/>
+<rect x="650" y="462" width="20" height="10" rx="1" fill="#2f6d6a" stroke="none" stroke-width="0"/>
+<rect x="740" y="462" width="20" height="10" rx="1" fill="#8a6636" stroke="none" stroke-width="0"/>
+<rect x="830" y="462" width="20" height="10" rx="1" fill="#7a5a72" stroke="none" stroke-width="0"/>
+<rect x="920" y="462" width="20" height="10" rx="1" fill="#a8553c" stroke="none" stroke-width="0"/>
+<rect x="452" y="518" width="56" height="20" rx="3" fill="#ffffff" stroke="#4a637f" stroke-width="1.0"/>
+<rect x="542" y="518" width="56" height="20" rx="3" fill="#ffffff" stroke="#5f7350" stroke-width="1.0"/>
+<rect x="632" y="518" width="56" height="20" rx="3" fill="#ffffff" stroke="#2f6d6a" stroke-width="1.0"/>
+<rect x="722" y="518" width="56" height="20" rx="3" fill="#ffffff" stroke="#8a6636" stroke-width="1.0"/>
+<rect x="812" y="518" width="56" height="20" rx="3" fill="#ffffff" stroke="#7a5a72" stroke-width="1.0"/>
+<rect x="902" y="518" width="56" height="20" rx="3" fill="#ffffff" stroke="#a8553c" stroke-width="1.0"/>
+<rect x="473" y="580" width="14" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.3"/>
+<rect x="563" y="580" width="14" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.3"/>
+<rect x="653" y="580" width="14" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.3"/>
+<rect x="743" y="580" width="14" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.3"/>
+<rect x="833" y="580" width="14" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.3"/>
+<rect x="923" y="580" width="14" height="7" rx="1" fill="#2d3142" stroke="none" stroke-width="0" fill-opacity="0.3"/>
+<rect x="440" y="580" width="80" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+<rect x="530" y="580" width="80" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+<rect x="620" y="580" width="80" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+<rect x="720" y="580" width="240" height="72" rx="6" fill="#fbf6f1" stroke="#bf4520" stroke-width="1.2"/>
+<rect x="1030" y="400" width="280" height="78" rx="6" fill="#ffffff" stroke="#8a6636" stroke-width="1.1"/>
+<text x="162" y="224" fill="#2d3142" font-size="13" font-family="'Geist', system-ui, sans-serif" font-weight="600">Physical switch</text>
+<text x="162" y="242" fill="#5a6580" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">802.1Q · multi-VLAN trunk</text>
+<text x="300" y="300" fill="#2d3142" font-size="8.6" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.06em">Trunk</text>
+<text x="300" y="314" fill="#5a6580" font-size="8.6" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.06em">IEEE 802.1Q</text>
+<text x="470" y="236" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">LAN 10 · 20 · 40 · 90</text>
+<text x="470" y="252" fill="#a8553c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">WAN 110 · 120</text>
+<text x="142" y="486" fill="#4f5d75" font-size="9.8" font-family="'Instrument Serif', serif" font-style="italic">No native VLAN:</text>
+<text x="142" y="502" fill="#4f5d75" font-size="9.8" font-family="'Instrument Serif', serif" font-style="italic">every VLAN is declared</text>
+<text x="142" y="518" fill="#4f5d75" font-size="9.8" font-family="'Instrument Serif', serif" font-style="italic">explicitly, per port.</text>
+<text x="346" y="413" fill="#2d3142" font-size="11.5" font-family="'Geist', system-ui, sans-serif" font-weight="600" text-anchor="middle">eth0</text>
+<text x="346" y="428" fill="#5a6580" font-size="7.4" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">physical port</text>
+<text x="450" y="402" fill="#2d3142" font-size="14" font-family="'Geist', system-ui, sans-serif" font-weight="600">Linux bridge — br0</text>
+<text x="450" y="420" fill="#5a6580" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.02em">VLANFiltering=yes · STP=no · L2 switching in the kernel</text>
+<text x="450" y="438" fill="#4f5d75" font-size="9.8" font-family="'Instrument Serif', serif" font-style="italic">one bridge · per-port VLAN filtering</text>
+<text x="952" y="421" fill="#8a6636" font-size="7.6" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.04em">self · VLAN 90</text>
+<text x="480" y="458" fill="#4a637f" font-size="8.4" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">10</text>
+<text x="570" y="458" fill="#5f7350" font-size="8.4" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">20</text>
+<text x="660" y="458" fill="#2f6d6a" font-size="8.4" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">40</text>
+<text x="750" y="458" fill="#8a6636" font-size="8.4" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">90</text>
+<text x="840" y="458" fill="#7a5a72" font-size="8.4" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">110</text>
+<text x="930" y="458" fill="#a8553c" font-size="8.4" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">120</text>
+<text x="480" y="532" fill="#4a637f" font-size="7.8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">vnet0</text>
+<text x="570" y="532" fill="#5f7350" font-size="7.8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">vnet1</text>
+<text x="660" y="532" fill="#2f6d6a" font-size="7.8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">vnet2</text>
+<text x="750" y="532" fill="#8a6636" font-size="7.8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">vnet3</text>
+<text x="840" y="532" fill="#7a5a72" font-size="7.8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">vnet4</text>
+<text x="930" y="532" fill="#a8553c" font-size="7.8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">vnet5</text>
+<text x="140" y="543" fill="#5a6580" font-size="7.4" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.1em">host / guest boundary</text>
+<rect x="454" y="555.8" width="52" height="13.2" rx="2" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="480" y="566" fill="#4a637f" font-size="7.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VLAN 10</text>
+<rect x="544" y="555.8" width="52" height="13.2" rx="2" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="570" y="566" fill="#5f7350" font-size="7.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VLAN 20</text>
+<rect x="634" y="555.8" width="52" height="13.2" rx="2" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="660" y="566" fill="#2f6d6a" font-size="7.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VLAN 40</text>
+<rect x="724" y="555.8" width="52" height="13.2" rx="2" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="750" y="566" fill="#8a6636" font-size="7.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VLAN 90</text>
+<rect x="814" y="555.8" width="52" height="13.2" rx="2" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="840" y="566" fill="#7a5a72" font-size="7.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VLAN 110</text>
+<rect x="904" y="555.8" width="52" height="13.2" rx="2" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="930" y="566" fill="#a8553c" font-size="7.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VLAN 120</text>
+<text x="142" y="612" fill="#4f5d75" font-size="9.8" font-family="'Instrument Serif', serif" font-style="italic">Each guest NIC maps to a bridge port</text>
+<text x="142" y="628" fill="#4f5d75" font-size="9.8" font-family="'Instrument Serif', serif" font-style="italic">through a host-side TAP/vnet pair;</text>
+<text x="142" y="644" fill="#4f5d75" font-size="9.8" font-family="'Instrument Serif', serif" font-style="italic">tagged by libvirt, untagged in the guest.</text>
+<text x="450" y="612" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif" font-weight="600">vm-01</text>
+<text x="450" y="628" fill="#4a637f" font-size="6.8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">VLAN 10</text>
+<text x="450" y="642" fill="#5a6580" font-size="6.8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">access port</text>
+<text x="540" y="612" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif" font-weight="600">vm-02</text>
+<text x="540" y="628" fill="#5f7350" font-size="6.8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">VLAN 20</text>
+<text x="540" y="642" fill="#5a6580" font-size="6.8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">access port</text>
+<text x="630" y="612" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif" font-weight="600">vm-03</text>
+<text x="630" y="628" fill="#2f6d6a" font-size="6.8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">VLAN 40</text>
+<text x="630" y="642" fill="#5a6580" font-size="6.8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">access port</text>
+<text x="740" y="612" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">router / firewall</text>
+<text x="740" y="628" fill="#4f5d75" font-size="6.9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">VLAN 90 = LAN · 110/120 = WAN</text>
+<text x="740" y="643" fill="#5a6580" font-size="6.6" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.02em">one access NIC per VLAN · sole LAN ↔ WAN policy point</text>
+<text x="1050" y="424" fill="#2d3142" font-size="13" font-family="'Geist', system-ui, sans-serif" font-weight="600">br0.90</text>
+<text x="1050" y="441" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.02em">host VLAN 90 interface · layer 3</text>
+<text x="1050" y="458" fill="#8a6636" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.02em">10.70.90.5/24 · gateway 10.70.90.1</text>
+<text x="1030" y="506" fill="#4f5d75" font-size="9.5" font-family="'Instrument Serif', serif" font-style="italic">host IP inside the LAN VLAN —</text>
+<text x="1030" y="522" fill="#4f5d75" font-size="9.5" font-family="'Instrument Serif', serif" font-style="italic">no inter-VLAN routing</text>
+</g>
+<g data-role="legend">
+<line x1="80" y1="720" x2="1360" y2="720" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.16"/>
+<text x="80" y="746" fill="#4f5d75" font-size="7.6" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">LEGEND</text>
+<line x1="190" y1="742" x2="220" y2="742" stroke="#2d3142" stroke-width="1.4"/>
+<text x="232" y="745.4" fill="#4f5d75" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.11em">PHYSICAL LINK</text>
+<line x1="337.686" y1="737.0" x2="367.686" y2="737.0" stroke="#4a637f" stroke-width="2"/>
+<line x1="337.686" y1="740.4" x2="367.686" y2="740.4" stroke="#5f7350" stroke-width="2"/>
+<line x1="337.686" y1="743.8" x2="367.686" y2="743.8" stroke="#2f6d6a" stroke-width="2"/>
+<line x1="337.686" y1="747.2" x2="367.686" y2="747.2" stroke="#8a6636" stroke-width="2"/>
+<line x1="337.686" y1="750.6" x2="367.686" y2="750.6" stroke="#7a5a72" stroke-width="2"/>
+<line x1="337.686" y1="754.0" x2="367.686" y2="754.0" stroke="#a8553c" stroke-width="2"/>
+<text x="379.686" y="745.4" fill="#4f5d75" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.11em">802.1Q TRUNK</text>
+<line x1="479.54999999999995" y1="742" x2="501.54999999999995" y2="742" stroke="#4a637f" stroke-width="2.4"/>
+<text x="509.54999999999995" y="745.4" fill="#4a637f" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">VLAN 10</text>
+<line x1="582.5819999999999" y1="742" x2="604.5819999999999" y2="742" stroke="#5f7350" stroke-width="2.4"/>
+<text x="612.5819999999999" y="745.4" fill="#5f7350" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">VLAN 20</text>
+<line x1="685.6139999999998" y1="742" x2="707.6139999999998" y2="742" stroke="#2f6d6a" stroke-width="2.4"/>
+<text x="715.6139999999998" y="745.4" fill="#2f6d6a" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">VLAN 40</text>
+<line x1="788.6459999999997" y1="742" x2="810.6459999999997" y2="742" stroke="#8a6636" stroke-width="2.4"/>
+<text x="818.6459999999997" y="745.4" fill="#8a6636" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">VLAN 90</text>
+<line x1="891.6779999999997" y1="742" x2="913.6779999999997" y2="742" stroke="#7a5a72" stroke-width="2.4"/>
+<text x="921.6779999999997" y="745.4" fill="#7a5a72" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">VLAN 110</text>
+<line x1="1000.2859999999996" y1="742" x2="1022.2859999999996" y2="742" stroke="#a8553c" stroke-width="2.4"/>
+<text x="1030.2859999999996" y="745.4" fill="#a8553c" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">VLAN 120</text>
+<line x1="1108.8939999999996" y1="742" x2="1138.8939999999996" y2="742" stroke="#2d3142" stroke-width="1" stroke-dasharray="6,4" stroke-opacity="0.45"/>
+<text x="1150.8939999999996" y="745.4" fill="#4f5d75" font-size="8.2" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.11em">HOST / GUEST BOUNDARY</text>
+</g>
+<g data-role="benefits">
+<line x1="80" y1="782" x2="1360" y2="782" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.16"/>
+<text x="80" y="808" fill="#4f5d75" font-size="7.6" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">ARCHITECTURAL</text>
+<text x="80" y="826" fill="#4f5d75" font-size="7.6" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">BENEFITS</text>
+<text x="300" y="806" fill="#2d3142" font-size="12.5" font-family="'Geist', system-ui, sans-serif" font-weight="600">Sharing</text>
+<text x="300" y="824" fill="#4f5d75" font-size="9.8" font-family="'Geist', system-ui, sans-serif">One common physical infrastructure.</text>
+<line x1="541" y1="792" x2="541" y2="836" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.16"/>
+<text x="565" y="806" fill="#2d3142" font-size="12.5" font-family="'Geist', system-ui, sans-serif" font-weight="600">Segmentation</text>
+<text x="565" y="824" fill="#4f5d75" font-size="9.8" font-family="'Geist', system-ui, sans-serif">Logical separation of network domains.</text>
+<line x1="806" y1="792" x2="806" y2="836" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.16"/>
+<text x="830" y="806" fill="#2d3142" font-size="12.5" font-family="'Geist', system-ui, sans-serif" font-weight="600">Flexibility</text>
+<text x="830" y="824" fill="#4f5d75" font-size="9.8" font-family="'Geist', system-ui, sans-serif">Connect a VM to several VLANs.</text>
+<line x1="1071" y1="792" x2="1071" y2="836" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.16"/>
+<text x="1095" y="806" fill="#2d3142" font-size="12.5" font-family="'Geist', system-ui, sans-serif" font-weight="600">Extensibility</text>
+<text x="1095" y="824" fill="#4f5d75" font-size="9.8" font-family="'Geist', system-ui, sans-serif">No need to multiply physical interfaces.</text>
+</g>
+<text x="80" y="880" fill="#5a6580" font-size="11.5" font-family="'Instrument Serif', serif" font-style="italic">The bridge switches VLANs in the kernel; it does no inter-VLAN routing.</text>
+<text x="1360" y="880" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">MPM — information systems architecture — 2025</text>
+</svg>

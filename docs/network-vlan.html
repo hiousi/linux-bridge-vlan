@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtualized network architecture and VLAN segmentation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', system-ui, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .frame { max-width: 1480px; width: 100%; overflow-x: auto; }
+    object { width: 100%; min-width: 1440px; height: auto; aspect-ratio: 1440 / 900; display: block; }
+    figcaption {
+      font: italic 0.9rem/1.45 'Instrument Serif', Georgia, serif;
+      color: #4f5d75;
+      margin-top: .85rem;
+    }
+    @media print {
+      body { padding: 0; display: block; }
+      .frame { overflow-x: visible; max-width: none; }
+      object { min-width: 0; }
+      figcaption { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <figure class="frame">
+    <!-- single source of truth: the SVG is loaded, never duplicated here -->
+    <object type="image/svg+xml" data="network-vlan.svg" aria-label="Virtualized network architecture and VLAN segmentation">
+      <img src="network-vlan.png" alt="Virtualized network architecture and VLAN segmentation">
+    </object>
+    <figcaption>Virtualized network architecture and VLAN segmentation — source of truth: <code>docs/network-vlan.svg</code>
+      (the PNG is a 2&times; / 2880&times;1800 render of it, made with headless Chromium so the
+      Instrument Serif + Geist web fonts resolve).</figcaption>
+  </figure>
+</body>
+</html>

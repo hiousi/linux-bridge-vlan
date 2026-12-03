@@ -11,8 +11,8 @@ The goal is operational clarity, no SDN overlays, no external switching daemons,
 **Architecture**
 - physical `eth0` as an 802.1Q trunk
 - bridge `br0` as a VLAN-aware Linux bridge (`VLANFiltering=yes`)
-- managment VLAN 90 routed on the host via `br0.90`
-- isolqtion of guest VMs connected to `br0` with VLAN separation enforced on the host side (libvirt VLAN tags)
+- management VLAN 90 routed on the host via `br0.90`
+- isolation of guest VMs connected to `br0` with VLAN separation enforced on the host side (libvirt VLAN tags)
 
 
 
@@ -24,9 +24,15 @@ The complete architectural explanation and configuration walkthrough is here:
 → [Complete Architecture Guide](docs/writeup.md)
 
 
-## Network Schema
+## Network schema
 
-![Network schema](docs/schema.png)
+<p align="center">
+  <a href="docs/network-vlan.svg"><img src="docs/network-vlan.png" width="900" alt="Layered diagram: a physical switch reaches eth0 over an 802.1Q multi-VLAN trunk. The VLAN-aware Linux bridge br0 filters VLANs 10, 20, 40, 90, 110 and 120 in the kernel and switches them to the vnet access ports of the KVM guests. br0.90 gives the host an IP on VLAN 90; the router/firewall VM holds one access NIC per VLAN (90 = LAN, 110/120 = WAN)."></a>
+</p>
+
+*Figure 1 — one physical NIC, six VLANs, kernel-side switching. Full size:
+[SVG](docs/network-vlan.svg) · [HTML view](docs/network-vlan.html). Zone-by-zone mapping to config
+files: [`docs/architecture.md`](docs/architecture.md#topology).*
 
 ## Why this exists (DevOps angle)
 
@@ -38,6 +44,7 @@ The complete architectural explanation and configuration walkthrough is here:
 ## Contents
 
 - [`docs/architecture.md`](docs/architecture.md) — topology + responsibilities (L2 vs L3)
+- [`docs/network-vlan.svg`](docs/network-vlan.svg) — architecture diagram (source of truth, also as [PNG](docs/network-vlan.png) / [HTML](docs/network-vlan.html))
 - [`docs/decisions.md`](docs/decisions.md) — design tradeoffs & rationale
 - [`docs/writeup.md`](docs/writeup.md) — full write-up and deep dive
 - [`docs/verification.md`](docs/verification.md) — how to validate the setup

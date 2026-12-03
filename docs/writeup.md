@@ -30,31 +30,14 @@ The design is straightforward:
 * A dedicated VM provides routing + firewalling
 * WAN isolated on VLAN 110/120
 
-```text
-              ┌─────────────────────┐
-              │        Switch       │
-              │     802.1Q trunk    │
-              └──────────┬──────────┘
-                         │
-                       eth0
-                         │
-    ┌────────────────────┴─────────────────────┐
-    │                  Host                    │
-    │                                          │
-    │                  br0                     │
-    │    (Linux bridge, VLAN filtering ON)     │
-    │                   │                      │
-    │    ┌───────────┬──┴───────┬─────────┐    │
-    │    │           │          │         │    │
-    │  VLAN10     VLAN20      VLAN90    VLANnn │
-    │  vnet0       vnet1      vnet2     vnetn  │
-    │    │           │          │         │    │
-    │   VM1         VM1        VM2       VMn   │
-    │                                          │
-    │  br0.90  (L3 SVI-like interface)         │
-    │  10.70.90.5/24  gw 10.70.90.1            │
-    └──────────────────────────────────────────┘
-```
+<p align="center">
+  <a href="network-vlan.svg"><img src="network-vlan.png" width="900" alt="Layered diagram: a physical switch reaches eth0 over an 802.1Q multi-VLAN trunk. The VLAN-aware Linux bridge br0 filters VLANs 10, 20, 40, 90, 110 and 120 in the kernel and switches them to the vnet access ports of the KVM guests. br0.90 gives the host an IP on VLAN 90 (10.70.90.5/24); the router/firewall VM holds one access NIC per VLAN (90 = LAN, 110/120 = WAN)."></a>
+</p>
+
+*Figure 1 — the same topology as the list above: **A** external trunk, **B/C** host and kernel
+switching, **D** guest access ports, **E** host L3 on VLAN 90. Full size:
+[SVG](network-vlan.svg) · [HTML view](network-vlan.html) · zone-to-file mapping:
+[`architecture.md`](architecture.md#topology).*
 
 
 Switching remains inside the kernel fast path.
@@ -241,6 +224,9 @@ The important operational constraint is isolation:
 This is essentially a virtualized firewall appliance with “ports”, except ports are virtual and VLAN-pinned.
 
 # VM Networking Model
+
+*Figure 1, zone D: every `vnet*` port is an access port. libvirt applies the tag, so the guest only
+ever sees a plain NIC.*
 
 Inside the VM, interfaces appear as **normal Ethernet devices** (eth0, eth1...).
 No eth0.90, no VLAN subinterfaces, no tagging in the guest.
